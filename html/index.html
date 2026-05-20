@@ -1,0 +1,149 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>UN-RADIO</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="radio-wrap" id="radioWrap">
+
+    <!-- ═══════════════════════════════════════════════
+         EXPANDABLE PANEL — URL input + stations
+         Slides up above the HU bar
+    ═══════════════════════════════════════════════════ -->
+    <div class="hu-panel" id="huPanel">
+
+        <!-- URL INPUT -->
+        <div class="url-area">
+            <div class="url-row">
+                <input type="text" class="url-input" id="customUrl" placeholder="Paste stream or file URL...">
+                <button class="icon-btn" id="savedDropBtn" title="Saved stations"><i class="fas fa-chevron-down"></i></button>
+                <button class="icon-btn" id="saveUrlBtn" title="Save this station"><i class="fas fa-bookmark"></i></button>
+            </div>
+            <div class="saved-dropdown" id="savedDropdown"></div>
+            <div class="save-form" id="saveForm">
+                <input type="text" class="save-name-input" id="saveName" placeholder="Name this station...">
+                <button class="save-confirm-btn" id="confirmSave">SAVE</button>
+                <button class="save-cancel-btn" id="cancelSave"><i class="fas fa-times"></i></button>
+            </div>
+            <button class="tune-btn wide" id="tuneCustomBtn">
+                <i class="fas fa-broadcast-tower"></i> TUNE IN
+            </button>
+        </div>
+
+        <!-- ON AIR + SAVED/PRESETS -->
+        <div class="radio-body">
+
+            <div class="panel">
+                <div class="panel-title">
+                    <span class="panel-dot"></span>
+                    ON AIR
+                    <button class="icon-btn" id="refreshBtn" title="Refresh">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                </div>
+                <div class="station-list" id="liveList">
+                    <div class="empty-msg">No mixers on air</div>
+                </div>
+            </div>
+
+            <div class="panel-divider"></div>
+
+            <div class="panel">
+                <div class="panel-title">
+                    <i class="fas fa-bookmark" style="font-size:9px"></i>
+                    SAVED STATIONS
+                    <span class="saved-count" id="savedCount"></span>
+                </div>
+                <div class="station-list" id="savedList">
+                    <div class="empty-msg">No saved stations</div>
+                </div>
+                <div id="presetsSection" style="display:none">
+                    <div class="panel-title" style="margin-top:10px">
+                        <i class="fas fa-star" style="font-size:9px"></i>
+                        PRESETS
+                    </div>
+                    <div class="station-list" id="presetList"></div>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════
+         MAIN HU BEZEL
+    ═══════════════════════════════════════════════════ -->
+    <div class="hu-bezel">
+
+        <!-- LEFT: Logo + Transport -->
+        <div class="hu-left">
+            <div class="hu-logo">
+                <i class="fas fa-broadcast-tower hu-logo-icon"></i>
+                <span class="hu-logo-text">UN<span class="accent">—</span>RADIO</span>
+            </div>
+            <div class="transport-btns">
+                <button class="t-btn" id="prevBtn" title="Previous track">
+                    <i class="fas fa-step-backward"></i>
+                </button>
+                <button class="t-btn play-btn" id="playBtn" title="Play / Resume">
+                    <i class="fas fa-play"></i>
+                </button>
+                <button class="t-btn" id="pauseBtn" title="Pause">
+                    <i class="fas fa-pause"></i>
+                </button>
+                <button class="t-btn" id="stopBtn" title="Stop">
+                    <i class="fas fa-stop"></i>
+                </button>
+                <button class="t-btn" id="nextBtn" title="Next track">
+                    <i class="fas fa-step-forward"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- CENTER: LCD Display -->
+        <div class="hu-lcd">
+            <div class="lcd-scanlines"></div>
+            <div class="lcd-top-row">
+                <span class="lcd-status" id="lcdStatus">STANDBY</span>
+                <div class="live-pill" id="livePill">
+                    <span class="live-dot"></span>
+                    <span>LIVE</span>
+                </div>
+                <div class="voice-pill" id="voicePill">
+                    <span class="live-dot"></span>
+                    <span>VOICE</span>
+                </div>
+                <span class="lcd-time" id="lcdTime">0:00</span>
+            </div>
+            <div class="lcd-name" id="lcdName">--- NO SIGNAL ---</div>
+            <div class="lcd-bar"><div class="lcd-bar-fill" id="lcdBarFill"></div></div>
+        </div>
+
+        <!-- RIGHT: Volume + Actions -->
+        <div class="hu-right">
+            <div class="vol-group">
+                <i class="fas fa-volume-down vol-icon"></i>
+                <input type="range" id="volSlider" class="vol-slider" min="0" max="1" step="0.01" value="0.5">
+                <i class="fas fa-volume-up vol-icon"></i>
+                <span class="vol-val" id="volVal">50%</span>
+            </div>
+            <div class="hu-action-row">
+                <button class="hu-btn" id="expandBtn" title="Show controls">
+                    <i class="fas fa-chevron-up"></i>
+                </button>
+                <button class="hu-btn hu-close-btn" id="closeBtn" title="Close">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
